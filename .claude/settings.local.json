@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"F:\\\\DEV\\\\my projects\\\\valentinesdayv3\\\\index.html\")"
+    ]
+  }
+}
