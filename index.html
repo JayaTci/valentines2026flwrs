@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Valentine's Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 95%, #0c1c2a 0%, #091320 20%, #060c14 50%, #030608 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, transparent 35%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Particle canvas */
+  #particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Title */
+  .title {
+    position: fixed;
+    top: 7vh;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5.5vw, 4.5rem);
+    color: #bcc6d6;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 2.5s ease-out 0.3s forwards;
+    text-shadow: 0 0 30px rgba(100,200,200,0.12), 0 0 60px rgba(100,200,200,0.06);
+    letter-spacing: 2px;
+    padding: 0 20px;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ===== GARDEN ===== */
+  .garden {
+    position: relative;
+    width: 560px;
+    height: 530px;
+    margin-bottom: 4vh;
+    z-index: 5;
+    transform-origin: bottom center;
+    animation: gardenSway 8s ease-in-out 6s infinite;
+  }
+
+  @keyframes gardenSway {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(0.35deg); }
+    65% { transform: rotate(-0.35deg); }
+  }
+
+  /* Ground glow */
+  .ground-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 380px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(20,80,60,0.4) 0%, rgba(15,60,45,0.15) 50%, transparent 100%);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 2.5s forwards;
+  }
+
+  /* ===== STEMS ===== */
+  .stem {
+    position: absolute;
+    border-radius: 2px;
+    transform-origin: bottom center;
+  }
+
+  .main-stem {
+    width: 5px;
+    height: 310px;
+    bottom: 15px;
+    left: calc(50% - 2.5px);
+    background: linear-gradient(to top, #18654e, #25907a, #30a58e);
+    clip-path: inset(100% 0 0 0);
+    animation: growUp 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+    z-index: 5;
+  }
+
+  .branch-left {
+    width: 4px;
+    height: 195px;
+    bottom: 105px;
+    left: calc(50% - 2px);
+    background: linear-gradient(to top, #1a6b5a, #2d9a85);
+    transform: rotate(-26deg);
+    clip-path: inset(100% 0 0 0);
+    animation: growUp 1.8s cubic-bezier(0.4, 0, 0.2, 1) 2.0s forwards;
+    z-index: 4;
+  }
+
+  .branch-right {
+    width: 4px;
+    height: 165px;
+    bottom: 145px;
+    left: calc(50% - 2px);
+    background: linear-gradient(to top, #1a6b5a, #2d9a85);
+    transform: rotate(26deg);
+    clip-path: inset(100% 0 0 0);
+    animation: growUp 1.6s cubic-bezier(0.4, 0, 0.2, 1) 2.3s forwards;
+    z-index: 4;
+  }
+
+  @keyframes growUp { to { clip-path: inset(0 0 0 0); } }
+
+  /* ===== FLOWERS ===== */
+  .flower {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    transform: scale(0);
+    z-index: 10;
+  }
+
+  /* Flower glow aura */
+  .flower::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(100,225,210,0.22), rgba(80,200,180,0.08) 50%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .flower-top {
+    bottom: 295px;
+    left: calc(50% - 31px);
+    animation: bloom 1s cubic-bezier(0.34,1.56,0.64,1) 3.0s forwards;
+    filter: drop-shadow(0 0 12px rgba(100,225,210,0.55));
+  }
+
+  .flower-left {
+    bottom: 250px;
+    left: 130px;
+    animation: bloom 1s cubic-bezier(0.34,1.56,0.64,1) 3.4s forwards;
+    filter: drop-shadow(0 0 12px rgba(100,225,210,0.55));
+  }
+
+  .flower-right {
+    bottom: 263px;
+    left: 328px;
+    animation: bloom 1s cubic-bezier(0.34,1.56,0.64,1) 3.7s forwards;
+    filter: drop-shadow(0 0 12px rgba(100,225,210,0.55));
+  }
+
+  @keyframes bloom {
+    0%   { transform: scale(0) rotate(-20deg); }
+    65%  { transform: scale(1.12) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* Petals */
+  .petal {
+    position: absolute;
+    width: 22px;
+    height: 32px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(ellipse at 45% 25%,
+      rgba(210,255,248,0.95),
+      rgba(140,240,225,0.78) 40%,
+      rgba(80,205,188,0.42) 75%,
+      rgba(50,175,158,0.12) 100%);
+    left: 50%; top: 50%;
+    transform-origin: 50% 100%;
+    margin-left: -11px;
+    margin-top: -32px;
+  }
+
+  .petal:nth-child(1) { transform: rotate(0deg) translateY(-2px); }
+  .petal:nth-child(2) { transform: rotate(72deg) translateY(-2px); }
+  .petal:nth-child(3) { transform: rotate(144deg) translateY(-2px); }
+  .petal:nth-child(4) { transform: rotate(216deg) translateY(-2px); }
+  .petal:nth-child(5) { transform: rotate(288deg) translateY(-2px); }
+
+  /* Flower center glow */
+  .flower-center {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fffff8, #ffffc0, #80e8d0);
+    top: 50%; left: 50%;
+    margin: -6px 0 0 -6px;
+    box-shadow:
+      0 0 5px 2px rgba(255,255,230,1),
+      0 0 14px 5px rgba(255,255,200,0.75),
+      0 0 28px 8px rgba(120,235,215,0.45),
+      0 0 50px 14px rgba(80,200,180,0.2);
+    z-index: 2;
+  }
+
+  /* Center pulse */
+  .flower-top .flower-center    { animation: pulse 3.5s ease-in-out 4.0s infinite; }
+  .flower-left .flower-center   { animation: pulse 3.5s ease-in-out 4.4s infinite; }
+  .flower-right .flower-center  { animation: pulse 3.5s ease-in-out 4.7s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 5px 2px rgba(255,255,230,1), 0 0 14px 5px rgba(255,255,200,0.75), 0 0 28px 8px rgba(120,235,215,0.45), 0 0 50px 14px rgba(80,200,180,0.2); }
+    50% { box-shadow: 0 0 7px 3px rgba(255,255,230,1), 0 0 18px 7px rgba(255,255,200,0.85), 0 0 36px 12px rgba(120,235,215,0.55), 0 0 60px 18px rgba(80,200,180,0.28); }
+  }
+
+  /* ===== LEAF BASE STYLES ===== */
+  .leaf {
+    position: absolute;
+    border-radius: 50%;
+    transform-origin: 50% 100%;
+    transform: scale(0) rotate(var(--a, 0deg));
+    opacity: 0;
+  }
+
+  /* Leaf vein highlight */
+  .leaf::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 60%;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to top, transparent, rgba(80,210,180,0.25), transparent);
+    border-radius: 1px;
+  }
+
+  @keyframes leafGrow {
+    0%   { transform: scale(0) rotate(var(--a)); opacity: 0; }
+    30%  { opacity: 1; }
+    75%  { transform: scale(1.06) rotate(var(--a)); opacity: 1; }
+    100% { transform: scale(1) rotate(var(--a)); opacity: 1; }
+  }
+
+  /* Leaf sizes */
+  .ls { width: 28px; height: 48px; }
+  .lm { width: 38px; height: 64px; }
+  .ll { width: 46px; height: 76px; }
+
+  /* Leaf colors with depth shading */
+  .lc1 { background: radial-gradient(ellipse at 38% 28%, #2cc4a6 0%, #1d9478 35%, #126852 75%, #0d5545 100%); }
+  .lc2 { background: radial-gradient(ellipse at 42% 32%, #28b89c 0%, #1a8a70 38%, #10604a 78%, #0b4d3c 100%); }
+  .lc3 { background: radial-gradient(ellipse at 36% 30%, #30ceae 0%, #1f9c80 34%, #14705a 72%, #0d5545 100%); }
+
+  /* Z-index layers: behind or in front of stems */
+  .lz-back { z-index: 3; }
+  .lz-front { z-index: 6; }
+
+  /* ===== MAIN STEM LEAVES ===== */
+  /* Pair 1 - bottom, small */
+  .ml1 { --a: -42deg; bottom: 42px; left: calc(50% - 14px); animation: leafGrow 0.7s ease-out 1.4s forwards; }
+  .ml2 { --a: 42deg; bottom: 45px; left: calc(50% - 14px); animation: leafGrow 0.7s ease-out 1.5s forwards; }
+  /* Pair 2 - medium */
+  .ml3 { --a: -38deg; bottom: 78px; left: calc(50% - 19px); animation: leafGrow 0.7s ease-out 1.7s forwards; }
+  .ml4 { --a: 36deg; bottom: 82px; left: calc(50% - 19px); animation: leafGrow 0.7s ease-out 1.8s forwards; }
+  /* Pair 3 - large */
+  .ml5 { --a: -35deg; bottom: 112px; left: calc(50% - 23px); animation: leafGrow 0.8s ease-out 1.95s forwards; }
+  .ml6 { --a: 38deg; bottom: 118px; left: calc(50% - 23px); animation: leafGrow 0.8s ease-out 2.05s forwards; }
+  /* Pair 4 - large */
+  .ml7 { --a: -32deg; bottom: 150px; left: calc(50% - 23px); animation: leafGrow 0.8s ease-out 2.2s forwards; }
+  .ml8 { --a: 34deg; bottom: 155px; left: calc(50% - 23px); animation: leafGrow 0.8s ease-out 2.3s forwards; }
+  /* Pair 5 - medium */
+  .ml9 { --a: -36deg; bottom: 188px; left: calc(50% - 19px); animation: leafGrow 0.7s ease-out 2.5s forwards; }
+  .ml10 { --a: 33deg; bottom: 192px; left: calc(50% - 19px); animation: leafGrow 0.7s ease-out 2.6s forwards; }
+  /* Pair 6 - small, near top */
+  .ml11 { --a: -30deg; bottom: 228px; left: calc(50% - 14px); animation: leafGrow 0.7s ease-out 2.75s forwards; }
+  .ml12 { --a: 28deg; bottom: 232px; left: calc(50% - 14px); animation: leafGrow 0.7s ease-out 2.85s forwards; }
+
+  /* ===== LEFT BRANCH LEAVES ===== */
+  /* Branch at -26°: leaves positioned along its path */
+  .bl1 { --a: -58deg; bottom: 160px; left: calc(50% - 50px); animation: leafGrow 0.7s ease-out 2.6s forwards; }
+  .bl2 { --a: 8deg;   bottom: 168px; left: calc(50% - 30px); animation: leafGrow 0.7s ease-out 2.7s forwards; }
+  .bl3 { --a: -62deg; bottom: 200px; left: calc(50% - 72px); animation: leafGrow 0.7s ease-out 2.85s forwards; }
+  .bl4 { --a: 4deg;   bottom: 208px; left: calc(50% - 48px); animation: leafGrow 0.7s ease-out 2.95s forwards; }
+  .bl5 { --a: -68deg; bottom: 238px; left: calc(50% - 95px); animation: leafGrow 0.7s ease-out 3.1s forwards; }
+  .bl6 { --a: -2deg;  bottom: 242px; left: calc(50% - 68px); animation: leafGrow 0.7s ease-out 3.2s forwards; }
+
+  /* ===== RIGHT BRANCH LEAVES ===== */
+  .br1 { --a: 58deg;  bottom: 198px; left: calc(50% + 12px); animation: leafGrow 0.7s ease-out 2.8s forwards; }
+  .br2 { --a: -8deg;  bottom: 204px; left: calc(50% + 28px); animation: leafGrow 0.7s ease-out 2.9s forwards; }
+  .br3 { --a: 62deg;  bottom: 234px; left: calc(50% + 32px); animation: leafGrow 0.7s ease-out 3.05s forwards; }
+  .br4 { --a: -4deg;  bottom: 240px; left: calc(50% + 48px); animation: leafGrow 0.7s ease-out 3.15s forwards; }
+  .br5 { --a: 68deg;  bottom: 260px; left: calc(50% + 48px); animation: leafGrow 0.7s ease-out 3.25s forwards; }
+
+  /* ===== BASE FOLIAGE ===== */
+  .base-leaf {
+    position: absolute;
+    border-radius: 50%;
+    transform-origin: 50% 100%;
+    transform: scale(0) rotate(var(--a, 0deg));
+    opacity: 0;
+    z-index: 3;
+  }
+
+  @keyframes baseGrow {
+    0%   { transform: scale(0) rotate(var(--a)); opacity: 0; }
+    25%  { opacity: 1; }
+    85%  { transform: scale(1.03) rotate(var(--a)); opacity: 1; }
+    100% { transform: scale(1) rotate(var(--a)); opacity: 1; }
+  }
+
+  /* Dark base leaf colors */
+  .bdc1 { background: radial-gradient(ellipse at 40% 30%, #1a8070, #126852, #093d30); }
+  .bdc2 { background: radial-gradient(ellipse at 38% 28%, #188a74, #107058, #0a4538); }
+  .bdc3 { background: radial-gradient(ellipse at 42% 32%, #15786a, #0e604c, #083a2e); }
+
+  /* Outer spread - nearly horizontal, large */
+  .bf1  { --a: -85deg; width: 48px; height: 88px; bottom: 10px; left: calc(50% - 24px); animation: baseGrow 0.9s ease-out 1.8s forwards; }
+  .bf2  { --a: 82deg;  width: 46px; height: 86px; bottom: 10px; left: calc(50% - 23px); animation: baseGrow 0.9s ease-out 1.9s forwards; }
+  .bf3  { --a: -98deg; width: 44px; height: 82px; bottom: 8px;  left: calc(50% - 22px); animation: baseGrow 0.9s ease-out 2.0s forwards; }
+  .bf4  { --a: 96deg;  width: 42px; height: 80px; bottom: 8px;  left: calc(50% - 21px); animation: baseGrow 0.9s ease-out 2.1s forwards; }
+
+  /* Mid spread - 55-70 degrees */
+  .bf5  { --a: -62deg; width: 42px; height: 78px; bottom: 12px; left: calc(50% - 21px); animation: baseGrow 0.85s ease-out 2.0s forwards; }
+  .bf6  { --a: 58deg;  width: 40px; height: 76px; bottom: 12px; left: calc(50% - 20px); animation: baseGrow 0.85s ease-out 2.1s forwards; }
+  .bf7  { --a: -72deg; width: 44px; height: 82px; bottom: 10px; left: calc(50% - 22px); animation: baseGrow 0.85s ease-out 2.15s forwards; }
+  .bf8  { --a: 70deg;  width: 42px; height: 80px; bottom: 10px; left: calc(50% - 21px); animation: baseGrow 0.85s ease-out 2.2s forwards; }
+
+  /* Inner - 30-50 degrees */
+  .bf9  { --a: -42deg; width: 36px; height: 68px; bottom: 14px; left: calc(50% - 18px); animation: baseGrow 0.8s ease-out 2.2s forwards; }
+  .bf10 { --a: 38deg;  width: 34px; height: 66px; bottom: 14px; left: calc(50% - 17px); animation: baseGrow 0.8s ease-out 2.3s forwards; }
+  .bf11 { --a: -28deg; width: 30px; height: 58px; bottom: 16px; left: calc(50% - 15px); animation: baseGrow 0.8s ease-out 2.35s forwards; }
+  .bf12 { --a: 25deg;  width: 28px; height: 55px; bottom: 16px; left: calc(50% - 14px); animation: baseGrow 0.8s ease-out 2.4s forwards; }
+
+  /* Accent: small round buds at very base */
+  .bf13 { --a: -110deg; width: 28px; height: 38px; bottom: 5px; left: calc(50% - 14px); border-radius: 50%; animation: baseGrow 0.7s ease-out 2.25s forwards; }
+  .bf14 { --a: 108deg;  width: 26px; height: 36px; bottom: 5px; left: calc(50% - 13px); border-radius: 50%; animation: baseGrow 0.7s ease-out 2.35s forwards; }
+
+  /* ===== GRASS ===== */
+  .grass-wrap {
+    position: absolute;
+    transform-origin: bottom center;
+    z-index: 2;
+  }
+
+  .grass-blade {
+    position: absolute;
+    bottom: 0; left: 0;
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom center;
+    transform: scaleY(0) rotate(var(--r, 0deg));
+  }
+
+  @keyframes grassGrow {
+    to { transform: scaleY(1) rotate(var(--r, 0deg)); }
+  }
+
+  @keyframes grassSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(var(--sw, 4deg)); }
+  }
+
+  /* Left grass cluster */
+  .g1  .grass-blade { --r: -6deg;  width: 7px; height: 160px; background: linear-gradient(to top, #1a4530, #2a7048, #358a55); animation: grassGrow 1.3s ease-out 2.4s forwards; }
+  .g1  { bottom: 10px; left: calc(50% - 85px);  --sw: 4deg;  animation: grassSway 3.4s ease-in-out 5s infinite; }
+
+  .g2  .grass-blade { --r: -10deg; width: 6px; height: 180px; background: linear-gradient(to top, #1a4530, #2d7448, #3a8e58); animation: grassGrow 1.4s ease-out 2.3s forwards; }
+  .g2  { bottom: 10px; left: calc(50% - 100px); --sw: -5deg; animation: grassSway 3.7s ease-in-out 5.2s infinite; }
+
+  .g3  .grass-blade { --r: -3deg;  width: 7px; height: 140px; background: linear-gradient(to top, #1a4530, #286a42); animation: grassGrow 1.2s ease-out 2.5s forwards; }
+  .g3  { bottom: 10px; left: calc(50% - 68px);  --sw: 3deg;  animation: grassSway 4s ease-in-out 5.1s infinite; }
+
+  .g4  .grass-blade { --r: -15deg; width: 6px; height: 150px; background: linear-gradient(to top, #1a4530, #2a7048); animation: grassGrow 1.25s ease-out 2.55s forwards; }
+  .g4  { bottom: 10px; left: calc(50% - 115px); --sw: 6deg;  animation: grassSway 3s ease-in-out 5.15s infinite; }
+
+  .g5  .grass-blade { --r: -20deg; width: 5px; height: 120px; background: linear-gradient(to top, #1a4530, #266240); animation: grassGrow 1.1s ease-out 2.6s forwards; }
+  .g5  { bottom: 10px; left: calc(50% - 132px); --sw: 7deg;  animation: grassSway 2.8s ease-in-out 5.3s infinite; }
+
+  .g6  .grass-blade { --r: -8deg;  width: 8px; height: 170px; background: linear-gradient(to top, #1a4530, #2d7448); animation: grassGrow 1.35s ease-out 2.35s forwards; }
+  .g6  { bottom: 10px; left: calc(50% - 75px);  --sw: -4deg; animation: grassSway 3.6s ease-in-out 5.05s infinite; }
+
+  .g7  .grass-blade { --r: -25deg; width: 5px; height: 100px; background: linear-gradient(to top, #1a4530, #256040); animation: grassGrow 1s ease-out 2.7s forwards; }
+  .g7  { bottom: 10px; left: calc(50% - 148px); --sw: 8deg;  animation: grassSway 2.6s ease-in-out 5.25s infinite; }
+
+  .g8  .grass-blade { --r: -4deg;  width: 6px; height: 130px; background: linear-gradient(to top, #1a4530, #286a42); animation: grassGrow 1.15s ease-out 2.65s forwards; }
+  .g8  { bottom: 10px; left: calc(50% - 55px);  --sw: 3deg;  animation: grassSway 3.9s ease-in-out 5.4s infinite; }
+
+  /* Right grass cluster */
+  .g9  .grass-blade { --r: 7deg;   width: 7px; height: 165px; background: linear-gradient(to top, #1a4530, #2a7048, #358a55); animation: grassGrow 1.3s ease-out 2.4s forwards; }
+  .g9  { bottom: 10px; left: calc(50% + 70px);  --sw: -4deg; animation: grassSway 3.5s ease-in-out 5s infinite; }
+
+  .g10 .grass-blade { --r: 12deg;  width: 6px; height: 175px; background: linear-gradient(to top, #1a4530, #2d7448, #3a8e58); animation: grassGrow 1.35s ease-out 2.35s forwards; }
+  .g10 { bottom: 10px; left: calc(50% + 88px);  --sw: 5deg;  animation: grassSway 3.8s ease-in-out 5.2s infinite; }
+
+  .g11 .grass-blade { --r: 4deg;   width: 7px; height: 138px; background: linear-gradient(to top, #1a4530, #286a42); animation: grassGrow 1.2s ease-out 2.5s forwards; }
+  .g11 { bottom: 10px; left: calc(50% + 55px);  --sw: -3deg; animation: grassSway 4.1s ease-in-out 5.1s infinite; }
+
+  .g12 .grass-blade { --r: 16deg;  width: 6px; height: 148px; background: linear-gradient(to top, #1a4530, #2a7048); animation: grassGrow 1.25s ease-out 2.55s forwards; }
+  .g12 { bottom: 10px; left: calc(50% + 105px); --sw: -6deg; animation: grassSway 3.1s ease-in-out 5.15s infinite; }
+
+  .g13 .grass-blade { --r: 22deg;  width: 5px; height: 115px; background: linear-gradient(to top, #1a4530, #266240); animation: grassGrow 1.1s ease-out 2.65s forwards; }
+  .g13 { bottom: 10px; left: calc(50% + 122px); --sw: -7deg; animation: grassSway 2.9s ease-in-out 5.3s infinite; }
+
+  .g14 .grass-blade { --r: 9deg;   width: 8px; height: 172px; background: linear-gradient(to top, #1a4530, #2d7448); animation: grassGrow 1.35s ease-out 2.3s forwards; }
+  .g14 { bottom: 10px; left: calc(50% + 62px);  --sw: 4deg;  animation: grassSway 3.6s ease-in-out 5.08s infinite; }
+
+  .g15 .grass-blade { --r: 28deg;  width: 5px; height: 90px;  background: linear-gradient(to top, #1a4530, #256040); animation: grassGrow 0.95s ease-out 2.75s forwards; }
+  .g15 { bottom: 10px; left: calc(50% + 140px); --sw: -8deg; animation: grassSway 2.5s ease-in-out 5.35s infinite; }
+
+  .g16 .grass-blade { --r: 3deg;   width: 6px; height: 125px; background: linear-gradient(to top, #1a4530, #286a42); animation: grassGrow 1.15s ease-out 2.6s forwards; }
+  .g16 { bottom: 10px; left: calc(50% + 42px);  --sw: -3deg; animation: grassSway 4s ease-in-out 5.45s infinite; }
+
+  /* ===== MOBILE RESPONSIVE ===== */
+  @media (max-width: 620px) {
+    .garden {
+      transform: scale(calc((100vw - 20px) / 560));
+      transform-origin: bottom center;
+      margin-bottom: 3vh;
+      animation: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .title { top: 4vh; }
+  }
+
+  @media (max-height: 700px) {
+    .garden {
+      transform: scale(0.72);
+      transform-origin: bottom center;
+      margin-bottom: 1vh;
+    }
+    .title { top: 3vh; }
+  }
+
+  @media (max-height: 550px) {
+    .garden {
+      transform: scale(0.55);
+      margin-bottom: 0;
+    }
+    .title { top: 1vh; font-size: 1.6rem; }
+  }
+
+  /* Landscape phones */
+  @media (max-height: 440px) and (orientation: landscape) {
+    .garden { transform: scale(0.48); margin-bottom: 0; }
+    .title { top: 1vh; font-size: 1.3rem; }
+  }
+
+  /* Tablets in portrait */
+  @media (min-width: 621px) and (max-width: 1024px) {
+    .garden { transform: scale(0.9); }
+  }
+
+  /* Very large screens */
+  @media (min-height: 1000px) {
+    .garden { transform: scale(1.15); margin-bottom: 8vh; }
+    .title { top: 10vh; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<h1 class="title">Happy Valentine's Day</h1>
+
+<div class="garden">
+  <div class="ground-glow"></div>
+
+  <!-- GRASS (behind everything) -->
+  <div class="grass-wrap g1"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g2"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g3"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g4"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g5"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g6"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g7"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g8"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g9"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g10"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g11"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g12"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g13"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g14"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g15"><div class="grass-blade"></div></div>
+  <div class="grass-wrap g16"><div class="grass-blade"></div></div>
+
+  <!-- BASE FOLIAGE (back layer, z:3) -->
+  <div class="base-leaf bdc3 bf1"></div>
+  <div class="base-leaf bdc3 bf2"></div>
+  <div class="base-leaf bdc2 bf3"></div>
+  <div class="base-leaf bdc2 bf4"></div>
+  <div class="base-leaf bdc1 bf5"></div>
+  <div class="base-leaf bdc1 bf6"></div>
+  <div class="base-leaf bdc3 bf7"></div>
+  <div class="base-leaf bdc3 bf8"></div>
+  <div class="base-leaf bdc2 bf9"></div>
+  <div class="base-leaf bdc2 bf10"></div>
+  <div class="base-leaf bdc1 bf11"></div>
+  <div class="base-leaf bdc1 bf12"></div>
+  <div class="base-leaf bdc3 bf13"></div>
+  <div class="base-leaf bdc3 bf14"></div>
+
+  <!-- STEMS -->
+  <div class="stem main-stem"></div>
+  <div class="stem branch-left"></div>
+  <div class="stem branch-right"></div>
+
+  <!-- MAIN STEM LEAVES (alternating z-layers for depth) -->
+  <div class="leaf ls lc2 lz-back ml1"></div>
+  <div class="leaf ls lc1 lz-front ml2"></div>
+  <div class="leaf lm lc3 lz-front ml3"></div>
+  <div class="leaf lm lc2 lz-back ml4"></div>
+  <div class="leaf ll lc1 lz-back ml5"></div>
+  <div class="leaf ll lc3 lz-front ml6"></div>
+  <div class="leaf ll lc2 lz-front ml7"></div>
+  <div class="leaf ll lc1 lz-back ml8"></div>
+  <div class="leaf lm lc3 lz-back ml9"></div>
+  <div class="leaf lm lc2 lz-front ml10"></div>
+  <div class="leaf ls lc1 lz-front ml11"></div>
+  <div class="leaf ls lc3 lz-back ml12"></div>
+
+  <!-- LEFT BRANCH LEAVES -->
+  <div class="leaf ls lc2 lz-front bl1"></div>
+  <div class="leaf ls lc1 lz-back bl2"></div>
+  <div class="leaf lm lc3 lz-back bl3"></div>
+  <div class="leaf lm lc2 lz-front bl4"></div>
+  <div class="leaf ls lc1 lz-front bl5"></div>
+  <div class="leaf ls lc3 lz-back bl6"></div>
+
+  <!-- RIGHT BRANCH LEAVES -->
+  <div class="leaf ls lc2 lz-back br1"></div>
+  <div class="leaf ls lc1 lz-front br2"></div>
+  <div class="leaf lm lc3 lz-front br3"></div>
+  <div class="leaf lm lc2 lz-back br4"></div>
+  <div class="leaf ls lc1 lz-back br5"></div>
+
+  <!-- FLOWERS -->
+  <div class="flower flower-top">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="flower-center"></div>
+  </div>
+  <div class="flower flower-left">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="flower-center"></div>
+  </div>
+  <div class="flower flower-right">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="flower-center"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Stars
+  const stars = [];
+  for (let i = 0; i < 80; i++) {
+    stars.push({
+      rx: Math.random(), ry: Math.random() * 0.75,
+      size: Math.random() * 1.3 + 0.3,
+      speed: Math.random() * 0.0015 + 0.0004,
+      offset: Math.random() * Math.PI * 2
+    });
+  }
+
+  // Fireflies
+  const fireflies = [];
+  for (let i = 0; i < 16; i++) {
+    fireflies.push({
+      x: 0, y: 0,
+      bx: (Math.random() - 0.5) * 300,
+      by: (Math.random() - 0.5) * 250 - 80,
+      size: Math.random() * 2.4 + 0.8,
+      wx: Math.random() * Math.PI * 2,
+      wy: Math.random() * Math.PI * 2,
+      wsx: Math.random() * 0.0007 + 0.0002,
+      wsy: Math.random() * 0.0005 + 0.00015,
+      wr: Math.random() * 45 + 20,
+      phase: Math.random() * Math.PI * 2,
+      ps: Math.random() * 0.0025 + 0.0008,
+      delay: 3800 + Math.random() * 2800
+    });
+  }
+
+  const t0 = performance.now();
+
+  function draw(now) {
+    const t = now - t0;
+    ctx.clearRect(0, 0, W, H);
+
+    // Stars
+    for (const s of stars) {
+      const a = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.speed + s.offset));
+      ctx.beginPath();
+      ctx.arc(s.rx * W, s.ry * H, s.size, 0, 6.283);
+      ctx.fillStyle = `rgba(175,195,230,${a})`;
+      ctx.fill();
+    }
+
+    // Fireflies
+    const cx = W * 0.5, cy = H * 0.52;
+    for (const f of fireflies) {
+      if (t < f.delay) continue;
+      const ft = t - f.delay;
+      const fi = Math.min(1, ft / 1800);
+      f.x = cx + f.bx + Math.sin(ft * f.wsx + f.wx) * f.wr;
+      f.y = cy + f.by + Math.sin(ft * f.wsy + f.wy) * f.wr * 0.6;
+      const p = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(ft * f.ps + f.phase));
+      const a = fi * p;
+
+      // Glow
+      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size * 7);
+      g.addColorStop(0, `rgba(215,255,175,${a * 0.75})`);
+      g.addColorStop(0.25, `rgba(185,245,145,${a * 0.3})`);
+      g.addColorStop(1, 'rgba(185,245,145,0)');
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.size * 7, 0, 6.283);
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      // Core
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.size, 0, 6.283);
+      ctx.fillStyle = `rgba(245,255,210,${a * 0.95})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
